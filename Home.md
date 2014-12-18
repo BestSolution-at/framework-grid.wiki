@@ -16,3 +16,56 @@ All components are OSGi bundles but the basic widget components are able to run 
  * **at.bestsolution.framework.grid.model**: Definition of the configuration model allowing to configure XGrid through a configuration file instead of API calls
  * **at.bestsolution.framework.grid.emf**: Configures a XGrid instance through a configuration model instance
 * Bundles who require OSGi
+ * **at.bestsolution.framework.grid.component**: API to integrate an XGrid into an application framework
+ * **at.bestsolution.framework.grid.component.e4**: Implementation of the API to integrate into an e4 application
+ * **at.bestsolution.framework.grid.component.emf**: Implementation to configure a XGrid component through the EMF configuration model from above
+ * **at.bestsolution.framework.grid.swt.e4**: Implementation to create an XGrid instance in an e4 SWT application
+
+# Basic usage
+## In an SWT application
+```java
+public class SampleSWT {
+  public void createGrid(Composite parent) {
+    XGridTable<Person> t = new SWTGridTable<>(parent, SWT.BORDER | SWT.H_SCROLL | SWT.V_SCROLL);
+    GridSetupHelper.configurePersonGrid(t);
+    t.contentProviderProperty().set(new ListGridContentProvider<Person>(getPersonList()));
+  }
+}
+
+public class GridSetupHelper {
+  public static void configurePersonGrid(XGridTable<Person> t) {
+    {
+      XGridColumn<Person, String> c = t.createColumn("firstname", p -> p.getFirstname());
+      c.labelProperty().set("Firstname");
+    }
+
+    {
+      XGridColumn<Person, String> c = t.createColumn("lastname", p -> p.getLastname());
+      c.labelProperty().set("Lastname");
+    }
+
+    {
+      DateFormat f = DateFormat.getDateInstance();
+      XGridColumn<Person, Date> c = t.createColumn("birthday", p -> p.getBirthdate());
+      c.textFunctionProperty().set((p,b) -> f.format(b));
+      c.labelProperty().set("Birthday");
+    }
+  }
+}
+```
+
+## In e4 SWT applications
+```java
+public class MyGridUIComponent {
+  @Inject
+  XGridFactory factory;
+
+  @PostConstruct
+  public void createGridUI(Composite parent) {
+    parent.setLayout(new FillLayout());
+
+    XGridTable<Person> t = factor.createGridTable();
+    GridSetupHelper.configurePersonGrid(t);
+  }
+}
+```
