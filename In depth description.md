@@ -32,10 +32,13 @@ As of now the grid allows 2 types of selection modes:
 * `SINGLE_ROW`: Only one **row** at a time can be selected
 * `SINGLE_CELL`: Only one **cell** at a time can be selected
 
-represented by the `XGrid.SelectionMode` Enum.
+represented by the `XGrid.SelectionMode` Enum and can be modified by changing the XGrid property `selectionModeProperty`.
+
+Tracking the current selection is done by registering yourself as a listener
+
+### Meta-Data information
 
 ## Sorting
 ## Filtering
-## Meta-Data information
 ## Column Alignment & Sizeing
 ## Cell value configuration
