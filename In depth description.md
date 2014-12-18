@@ -58,6 +58,13 @@ XGrid and XGridColumn allow you attach meta informations to rows and cells by us
 which are delivered as part of the `XSelection#getRowMetaData()`/`getCellMetaData()` and `XGridCell#getCellMetaData()`.
 
 ## Sorting
+XGrid supports sorting by column and additional provides a way to define a default sort through the following APIs:
+* `XGrid#defaultSortProperty : Property<Comparator<R>>` - the default sorting of the grid if not sorted by any column
+* `XGridColumn#sorterProperty : Property<Comparator<R>>` - the sorting for the column
+* `XGridColumn#sortingBehaviorProperty : Property<SortingBehavior>` - Currently the following types are possible `UP_DOWN` and `UP_DOWN_DEFAULT` defined in `SortingBehavior` Enum
+
+The default `Comparator` for `XGridColumn#sorterProperty` uses the domain value of the cell if it is of type `Comparable` or otherwise the value returned by the text representation of the cell
+
 ## Filtering
 ## Column Alignment & Sizeing
 ## Cell value configuration
