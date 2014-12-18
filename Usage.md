@@ -28,6 +28,12 @@ XGridColumn<Person,Date> b = t.createColumn("birthday",p -> p.getBirthdate());
 b.textFunctionProperty().set((p,o) -> DateFormat.getDateInstance().format(o));
 ```
 ## Selection & Selection modes
+As of now the grid allows 2 types of selection modes:
+* `SINGLE_ROW`: Only one **row** at a time can be selected
+* `SINGLE_CELL`: Only one **cell** at a time can be selected
+
+represented as `XGrid.SelectionMode`.
+
 ## Sorting
 ## Filtering
 ## Meta-Data information
