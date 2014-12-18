@@ -57,14 +57,10 @@ public class GridSetupHelper {
 ## In e4 SWT applications
 ```java
 public class MyGridUIComponent {
-  @Inject
-  XGridFactory factory;
 
   @PostConstruct
-  public void createGridUI(Composite parent) {
-    parent.setLayout(new FillLayout());
-
-    XGridTable<Person> t = factor.createGridTable();
+  public void createGridUI(XGridFactory factory) {
+    XGridTable<Person> t = factory.createGridTable();
     GridSetupHelper.configurePersonGrid(t);
   }
 }
