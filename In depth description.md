@@ -34,9 +34,28 @@ As of now the grid allows 2 types of selection modes:
 
 represented by the `XGrid.SelectionMode` Enum and can be modified by changing the XGrid property `selectionModeProperty`.
 
-Tracking the current selection is done by registering yourself as a listener
+Tracking the current selection is done by registering a `ChangeListener` in XGrids `selectionProperty` which is informed when the selection changes. If the selection mode is `SINGLE_CELL` you'll get a `XCellSelection` otherwise a `XSelection`.
+
+```java
+t.selectionProperty().addChangeListener(this::handleSelectionChange);
+
+void handleSelectionChange(Property<XSelection<Person>> property, XSelection<Person> oldValue, XSelection<Person> newValue) {
+ if( newValue instanceof XCellSelection ) {
+  for( XGridCell<Person,Object> c : ((XCellSelection<Person>)newValue).getCells() ) {
+   System.err.println("Data: " + c.getCellValue());
+  }
+ } else {
+  System.err.println("Selected Person:" + newValue.getFirst());
+ }
+}
+```
 
 ### Meta-Data information
+XGrid and XGridColumn allow you attach meta informations to rows and cells by using:
+* `XGrid#metaDataFunctionProperty : Property<RowMetaDataFunction<R>>`
+* `XGridColumn#metaDataFunctionProperty : Property<CellMetaDataFunction<R,C>>`
+
+which are delivered as part of the `XSelection#getRowMetaData()`/`getCellMetaData()` and `XGridCell#getCellMetaData()`.
 
 ## Sorting
 ## Filtering
