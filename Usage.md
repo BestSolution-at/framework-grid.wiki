@@ -27,4 +27,9 @@ The domain value of a cell is presented by default as a text value by calling th
 XGridColumn<Person,Date> b = t.createColumn("birthday",p -> p.getBirthdate());
 b.textFunctionProperty().set((p,o) -> DateFormat.getDateInstance().format(o));
 ```
-## Selection modes
+## Selection & Selection modes
+## Sorting
+## Filtering
+## Meta-Data information
+## Column Alignment & Sizeing
+## Cell value configuration
