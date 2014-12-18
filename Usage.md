@@ -4,6 +4,7 @@ The API is designed to use Java8 `@FunctionInterface` as much as possible so tha
 Another central API design decision is that all properties you can set are implemented through `Property` which similar to JavaFX Property-API allows you to observe them.
 
 # The XGrid API
+## Basics
 * `XGrid`: Is the basic interface to interact with. It's used to configure your grid and interact with it.
 * `XGridColumn`: Is the basic interface to configure columns and cells in them
 * `XSelection` & `XCellSelection`: Represent a selection in the grid or if the grid is in Cell-Selection mode the selection of the cells
@@ -26,3 +27,4 @@ The domain value of a cell is presented by default as a text value by calling th
 XGridColumn<Person,Date> b = t.createColumn("birthday",p -> p.getBirthdate());
 b.textFunctionProperty().set((p,o) -> DateFormat.getDateInstance().format(o));
 ```
+## Selection modes
