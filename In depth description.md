@@ -68,3 +68,6 @@ The default `Comparator` for `XGridColumn#sorterProperty` uses the domain value 
 ## Filtering
 ## Column Alignment & Sizeing
 ## Cell value configuration
+
+# The Configuration Model
+# The XGridComponent API
