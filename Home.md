@@ -26,55 +26,95 @@ All components are OSGi bundles but the basic widget components are able to run 
 ### Using API in code
 ```java
 public class GridSetupHelper {
-  public static void configurePersonGrid(XGridTable<Person> t) {
-    {
-      XGridColumn<Person, String> c = t.createColumn("firstname", p -> p.getFirstname());
-      c.labelProperty().set("Firstname");
-    }
-
-    {
-      XGridColumn<Person, String> c = t.createColumn("lastname", p -> p.getLastname());
-      c.labelProperty().set("Lastname");
-    }
-
-    {
-      DateFormat f = DateFormat.getDateInstance();
-      XGridColumn<Person, Date> c = t.createColumn("birthday", p -> p.getBirthdate());
-      c.textFunctionProperty().set((p,b) -> f.format(b));
-      c.labelProperty().set("Birthday");
-    }
+ public static void configurePersonGrid(XGridTable<Person> t) {
+  {
+   XGridColumn<Person, String> c = t.createColumn("firstname", p -> p.getFirstname());
+   c.labelProperty().set("Firstname");
   }
-  // ....
+
+  {
+   XGridColumn<Person, String> c = t.createColumn("lastname", p -> p.getLastname());
+   c.labelProperty().set("Lastname");
+  }
+
+  {
+   DateFormat f = DateFormat.getDateInstance();
+   XGridColumn<Person, Date> c = t.createColumn("birthday", p -> p.getBirthdate());
+   c.textFunctionProperty().set((p,b) -> f.format(b));
+   c.labelProperty().set("Birthday");
+  }
+ }
+ // ....
 }
 ```
 ### Using the configuration model
 ```java
 public class GridSetupHelper {
-  // ....
-  public static void configurePersonGrid(XGridTable<Person> t, MGridConfigurationSet currentConfig) {
-    EmfGridTableConfigurator.configure(table, currentConfig);
-  }
+ // ....
+ public static void configurePersonGrid(XGridTable<Person> t, MGridConfigurationSet currentConfig) {
+  EmfGridTableConfigurator.configure(table, currentConfig);
+ }
+}
 ```
 
 ## Application integration
 ### Creation through direct API call in SWT
 ```java
 public class SampleSWT {
-  public void createGrid(Composite parent) {
-    XGridTable<Person> t = new SWTGridTable<>(parent, SWT.BORDER | SWT.H_SCROLL | SWT.V_SCROLL);
-    GridSetupHelper.configurePersonGrid(t);
-    t.contentProviderProperty().set(new ListGridContentProvider<Person>(getPersonList()));
-  }
+ public void createGrid(Composite parent) {
+   XGridTable<Person> t = new SWTGridTable<>(parent, SWT.BORDER | SWT.H_SCROLL | SWT.V_SCROLL);
+   GridSetupHelper.configurePersonGrid(t);
+   t.contentProviderProperty().set(new ListGridContentProvider<Person>(getPersonList()));
+ }
 }
 ```
 ### Use of XGridFactory in an e4 application
 ```java
 public class MyGridUIComponent {
-  @PostConstruct
-  public void createGridUI(XGridFactory factory) {
-    XGridTable<Person> t = factory.createGridTable();
-    GridSetupHelper.configurePersonGrid(t);
-    t.contentProviderProperty().set(new ListGridContentProvider<Person>(getPersonList()));
+ @PostConstruct
+ public void createGridUI(XGridFactory factory) {
+  XGridTable<Person> t = factory.createGridTable();
+  GridSetupHelper.configurePersonGrid(t);
+  t.contentProviderProperty().set(new ListGridContentProvider<Person>(getPersonList()));
+ }
+}
+```
+### Use of XGridTableComponent in e4 applications
+
+In your Application.e4xmi
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<application:Application xmi:version="2.0" ... elementId="org.eclipse.e4.ide.application">
+....
+ <children xsi:type="basic:PartStack">
+  <children 
+   contributionURI="bundleclass://at.bestsolution.framework.grid.component/at.bestsolution.framework.grid.component.XGridTableComponent">
+   <persistedState key="xgrid.configuration" 
+     value="emf-resource:platform:/plugin/at.bestsolution.framework.grid.e4.sample/config/sampleConfig.xmi"/>
+   <persistedState key="xgrid.content" 
+     value="sample:platform:/plugin/at.bestsolution.framework.grid.e4.sample/sampledata/sampleData.xmi"/>
+  </children>
+ </children>
+....
+```
+And to load the content from the `sample:platform:.....` XMI you need to supply an OSGi-Service of type `XGridContentProviderProvider` who might look like this:
+```java
+public class SampleContentProviderProvider implements XGridContentProviderProvider {
+ @Override
+ public boolean applies(String descriptor) {
+  if( descriptor.equals("sample:platform:/plugin/at.bestsolution.framework.grid.e4.sample/sampledata/sampleData.xmi") ) {
+   return true;
   }
+  return false;
+ }
+
+ @Override
+ public <R> XGridContentProvider<R> getContentProvider(String descriptor) {
+  URI uri = URI.createURI(descriptor.substring("sample:".length()));
+  ResourceSet set = new ResourceSetImpl();
+  Resource resource = set.getResource(uri, true);
+  return new EListGridContentProvider<R>(
+    resource.getContents().get(0),PersonPackage.Literals.ROOT__PERSONS);
+ }
 }
 ```
