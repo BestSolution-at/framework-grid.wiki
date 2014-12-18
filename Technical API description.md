@@ -1,1 +1,28 @@
-# Tec
+# API Basics
+The API is designed to use Java8 `@FunctionInterface` as much as possible so that almost all functionality can be implemented using Lambda-Expression and Method-References. The implementations internally make use of Java8 streams as well so you need to use Java8 to make use of XGrid.
+
+Another central API design decision is that all properties you can set are implemented through `Property` which similar to JavaFX Property-API allows you to observe them.
+
+# The XGrid API
+* `XGrid`: Is the basic interface to interact with. It's used to configure your grid and interact with it.
+* `XGridColumn`: Is the basic interface to configure columns and cells in them
+* `XSelection` & `XCellSelection`: Represent a selection in the grid or if the grid is in Cell-Selection mode the selection of the cells
+
+The main concept of the XGrid is a **cell** which is made up of a domain object which is translated into a textual and graphical representation. 
+
+The domain object representing a row is configured through the `XGridContentProvider<R>` which provides indexed access to the content with `R getElementAt(int)` and the total number of domain elements with `int size()`.
+```java
+XGridTable<Person> t = ...;
+t.contentProviderProperty().set(
+  new ListGridContentProvider<Person>(/* get a list of persons */));
+```
+The domain value configured through the `Function<R,C>` passed to `<C> XGrid<R>.createColumn(String,Function<R,C>)` which is consulted by the XGrid foreach row/column pair in the table.
+```java
+XGridColumn<Person,String> f = t.createColumn("firstname",p -> p.getFirstname());
+XGridColumn<Person,Date> b = t.createColumn("birthday",p -> p.getBirthdate());
+```
+The domain value of a cell is presented by default as a text value by calling the domain objects `toString`-method or can be adjusted by setting a custom `CellDataFunction<R,C,CharSequence>` on the columns `textFunctionProperty`.
+```java
+XGridColumn<Person,Date> b = t.createColumn("birthday",p -> p.getBirthdate());
+b.textFunctionProperty().set((p,o) -> DateFormat.getDateInstance().format(o));
+```
