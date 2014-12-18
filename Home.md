@@ -21,17 +21,10 @@ All components are OSGi bundles but the basic widget components are able to run 
  * **at.bestsolution.framework.grid.component.emf**: Implementation to configure a XGrid component through the EMF configuration model from above
  * **at.bestsolution.framework.grid.swt.e4**: Implementation to create an XGrid instance in an e4 SWT application
 
-# Basic usage
-## In an SWT application
+# Basic Usage
+## Configuration
+### Using API in code
 ```java
-public class SampleSWT {
-  public void createGrid(Composite parent) {
-    XGridTable<Person> t = new SWTGridTable<>(parent, SWT.BORDER | SWT.H_SCROLL | SWT.V_SCROLL);
-    GridSetupHelper.configurePersonGrid(t);
-    t.contentProviderProperty().set(new ListGridContentProvider<Person>(getPersonList()));
-  }
-}
-
 public class GridSetupHelper {
   public static void configurePersonGrid(XGridTable<Person> t) {
     {
@@ -51,17 +44,37 @@ public class GridSetupHelper {
       c.labelProperty().set("Birthday");
     }
   }
+  // ....
 }
 ```
+### Using the configuration model
+```java
+public class GridSetupHelper {
+  // ....
+  public static void configurePersonGrid(XGridTable<Person> t, MGridConfigurationSet currentConfig) {
+    EmfGridTableConfigurator.configure(table, currentConfig);
+  }
+```
 
-## In e4 SWT applications
+## Application integration
+### Creation through direct API call in SWT
+```java
+public class SampleSWT {
+  public void createGrid(Composite parent) {
+    XGridTable<Person> t = new SWTGridTable<>(parent, SWT.BORDER | SWT.H_SCROLL | SWT.V_SCROLL);
+    GridSetupHelper.configurePersonGrid(t);
+    t.contentProviderProperty().set(new ListGridContentProvider<Person>(getPersonList()));
+  }
+}
+```
+### Use of XGridFactory in an e4 application
 ```java
 public class MyGridUIComponent {
-
   @PostConstruct
   public void createGridUI(XGridFactory factory) {
     XGridTable<Person> t = factory.createGridTable();
     GridSetupHelper.configurePersonGrid(t);
+    t.contentProviderProperty().set(new ListGridContentProvider<Person>(getPersonList()));
   }
 }
 ```
