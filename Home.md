@@ -2,7 +2,7 @@
 XGrid is a feature rich multi UI-Toolkit Grid/Table framework to display and edit business data in a table like structure as of today only a SWT implementation is available but implementation for JavaFX would be fairly easy to implement.
 
 # What are the main features
-* Java8 friendly API with @FunctionalInterface APIs when ever possible
+* Java8 friendly API with `@FunctionalInterface` APIs when ever possible
 * Flexible yet simple formatting of cell data
 * Autofilter like you know them from Excel / OpenOffice
 * Built-in sorting based on columns
