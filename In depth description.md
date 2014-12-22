@@ -66,6 +66,13 @@ XGrid supports sorting by column and additional provides a way to define a defau
 The default `Comparator` for `XGridColumn#sorterProperty` uses the domain value of the cell if it is of type `Comparable` or otherwise the value returned by the text representation of the cell
 
 ## Filtering
+
+Excel like Filters on column values are supported through the following APIs:
+* `XGridColumn#autoFilterTypeProperty: Property<AutoFilterType>` - the supported types are `NONE`, `DROPDOWN`, `TEXT`
+* `XGridColumn#autoFilterTextFunctionProperty: Property<CellDataFunction<R, C, CharSequence>>` - function used to convert the cell value into a value that is presented in the filter element in the header
+* `XGridColumn#autoFilterMatcherFunctionProperty : Property<CellValueMatcherFunction<R, C, Object>>` - the real filter function who tries to match a filter value to cell values
+* `XGridColumn#autoFilterDataSupplierProperty : Property<Supplier<List<AutoFilterEntry<R, C, Object>>>>` - for the `DROPDOWN` one can define special values like "all", ... 
+
 ## Column Alignment & Sizeing
 ## Cell value configuration
 
