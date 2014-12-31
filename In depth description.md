@@ -186,9 +186,9 @@ The following configuration elements are used to create configurations and confi
  * `exportConfiguration : [ MGridConfiguration ]` - Configuration used to configure the export of the grid
  * `defaultSortColumn : [ MGridColumn ]` - Default sort column used by the grid
  * `name : String` - Name to indentify a configuration set
-* MGridConfiguration -
-* MGridConfigurationColumn - 
-* enum MSelectionMode - 
+* `MGridConfiguration` - 
+* `MGridConfigurationColumn` - 
+* `**enum** MSelectionMode` - 
 
 ## Column configuration
 
