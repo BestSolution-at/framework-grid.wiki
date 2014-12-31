@@ -174,8 +174,12 @@ MGrid
 
 The following configuration elements are used to create configurations and configuration sets:
 
-* MGrid - 
- * BBBB ---
+* `MGrid` - Root element of holding all columns, configuration, configurationsets, metadata and localization values
+ * `columns : List<MGridColumn>` - List of all all columns that can be used in configurations
+ * `configuration : List<MGridConfiguration>` - List of all configuration that can be used in configurationsets
+ * `configurationSets : List<MGridConfigurationSet>` - List of all configurationsets that can be used to configure an XGrid instance
+ * `resources : List<MResourceBundle>` - List of resources bundles to use for localization features of the grid
+ * `metaDataList : List<MMetaData>` - List of meta data to configure row meta data of an XGrid
 * MGridConfigurationSet -
 * MGridConfiguration -
 * MGridConfigurationColumn - 
