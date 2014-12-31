@@ -86,7 +86,7 @@ t.selectionProperty().addChangeListener( (p,o,n) -> {
 ```
 
 ## Sorting
-XGrid supports sorting by column and additional provides a way to define a default sort through the following APIs:
+XGrid supports sorting by column and additionally provides a way to define a default sort through the following APIs:
 * `XGrid#defaultSortProperty : Property<Comparator<R>>` - the default sorting of the grid if not sorted by any column
 * `XGridColumn#sorterProperty : Property<Comparator<R>>` - the sorting for the column
 * `XGridColumn#sortingBehaviorProperty : Property<SortingBehavior>` - Currently the following types are possible `UP_DOWN` and `UP_DOWN_DEFAULT` defined in `SortingBehavior` Enum
@@ -102,6 +102,13 @@ Excel like Filters on column values are supported through the following APIs:
 * `XGridColumn#autoFilterDataSupplierProperty : Property<Supplier<List<AutoFilterEntry<R, C, Object>>>>` - for the `DROPDOWN` one can define special values like "all", ... 
 
 ## Column Alignment & Sizeing
+
+XGrid allows you to control the horizontal alignment of cell values and provides you multiple properties to customize and constraint the sizeing of columns:
+* `XGridColumn#alignmentProperty: Property<Alignment>` - the supported types are `LEFT`, `CENTER`, `RIGHT` where `LEFT` is the default
+* `XGridColumn#autoWidthProperty: Property<Boolean>` - if set to `true` the column resizes itself according to the content
+* `XGridColumn#maxWidthProperty: Property<Integer>` - if set to a **none** `null` value the column can not be resized to exceed the value
+* `XGridColumn#minWidthProperty: Property<Integer>` - if set to a **none** `null` value the column can not be resized to go below the value
+
 ## Cell value configuration
 
 # The Configuration Model
