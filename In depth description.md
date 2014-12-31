@@ -197,20 +197,37 @@ The following configuration elements are used to create configurations and confi
 
 ## Column configuration
 
-* MGridColumn - 
-* MBooleanGridColumn -
-* MCellValueFunction - 
-* MPathCellValueFunction - 
-* MPathSegment -
-* MSimplePathSegment -
-* MCellTextFunction
-* MFormattedCellTextFunction
-* MFormatType
-* MPattern
-* MStringPattern
-* MReferencePattern
-* MAlignment
-* MSortingBehavior
+* `MGridColumn` - Define the setup of a column in the UI or when exported
+ * `id : String` - id to be used to identify the column in the `XGrid`
+ * `titleKey : String` - key used to look up the columns title value in `MResourceBundleEntry`
+ * `minWidth : Integer` - if set to none `null` the min width of the column
+ * `maxWidth : Integer` - if set to none `null` the max width of the column
+ * `autoWidth : boolean` - if set to `true` the column will auto-size itself to the content
+ * `cellValueFunction : MCellValueFunction` - defines how to calculate the domain value displayed in a cell
+ * `cellTextFunction : MCellTextFunction` - defines how to calculate the cell text value displayed in a cell
+ * `alignment : MAlignment` - defines the alignment to be used for the column
+ * `autoFilterConfiguration : MAutoFilterConfiguration` - configures the auto filter feature of the column - if `null` no auto-filtering is displayed
+ * `sortingBehavior : MSortingBehavior` -  defines the sorting behavior of the column
+ * `metaDataList : List<MMetaData>` - defines a list of meta data to be used for cell-meta data
+* `MBooleanGridColumn` - A subclass of `MGridColumn` which is rendering `boolean` values
+* `MCellValueFunction` - Abstract base class to configure cell value functions
+* `MPathCellValueFunction` - A cell value function that uses a feature-path to retrieve a value 
+ * `segments : List<MPathSegment>` - List of segments to walk from the root object to retrieve the final value e.g. [ "address", "street" ]
+* `MPathSegment` - A segment to navigate from a root object to a leaf value
+* `MSimplePathSegment` - A simple path segment e.g. "firstname", "address", "street"
+ * `featureName : String` - name of the current objects feature you want to retrieve
+* `MCellTextFunction` - Abstract base class to configure the textual representation of value retrieved from the `MCellValueFunction`
+* `MFormattedCellTextFunction` - A subclass of `MCellTextFunction` which uses format pattern to format domain values like numbers and dates
+ * `formatType : MFormatType` - the formatter type to use 
+ * `pattern : MPattern` - the pattern to be used by the formatter
+* `MPattern` - Abstract base class of patterns
+* `MStringPattern` - Subclass of `MPattern` who uses the string value as the format passed to the formatter instance 
+ * `pattern : String` - the format e.g. dd/MM/yyyy, #,##0.00, ...
+* `MReferencePattern` - Subclass of `MPattern` who looks up the format in `MResourceBundle` and allows you apply different patterns based on the locale
+ * `patternKey : String` - key used to locate the `MResourceBundleEntry` this allows you to e.g. use "dd.MM.yyyy" for german locales and "MM/dd/yyyy" for the US
+* `enum MFormatType` - format types supported
+* `enum MAlignment` - 
+* `enum MSortingBehavior` -
 
 ### Autofiltering
 * MAutoFilterConfiguration
