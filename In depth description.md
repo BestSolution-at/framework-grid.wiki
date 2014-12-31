@@ -115,7 +115,7 @@ XGrid cells are able to display 2 distinct informations:
 * a text value
 * a graphic
 
-Both values are calculate from the value provided by cell value function configured with `XGridColumn#cellValueFunctionProperty : Property<Function<R, C>>` consulting:
+Both values are calculate from the domain value provided by cell value function configured with `XGridColumn#cellValueFunctionProperty : Property<Function<R, C>>` consulting:
 * `XGridColumn#textFunctionProperty: Property<CellDataFunction<R, C, CharSequence>>` - converts the value into a `CharSequence` e.g. `String`, by default simply the domain values `toString()` method is called
 * `XGridColumn#iconFunctionProperty: Property<CellDataFunction<R, C, URI>>` - converts the value into an URI to resolve an icon from it, by default `null` is returned
 
