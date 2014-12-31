@@ -57,6 +57,19 @@ XGrid and XGridColumn allow you attach meta informations to rows and cells by us
 
 which are delivered as part of the `XSelection#getRowMetaData()`/`getCellMetaData()` and `XGridCell#getCellMetaData()`.
 
+```java
+XGridTable<Person> t = new SWTGridTable<>(s, SWT.BORDER | SWT.H_SCROLL | SWT.V_SCROLL);
+t.metaDataFunctionProperty().set(
+  r -> Collections.singletonList(
+    new DefaultXGridRowMetaData<Person>(r, "Person Object", "persongrid/person")));
+
+XGridColumn<Person, String> c = t.createColumn("firstname", p -> p.getFirstname());
+c.labelProperty().set("Firstname");
+c.metaDataFunctionProperty().set( ( rv, cv ) -> 
+  Collections.singletonList(
+    new DefaultXGridCellMetaData<Person>(rv, cv, "Person Firstname", "persongrid/person/firstname")));
+```
+
 ## Sorting
 XGrid supports sorting by column and additional provides a way to define a default sort through the following APIs:
 * `XGrid#defaultSortProperty : Property<Comparator<R>>` - the default sorting of the grid if not sorted by any column
