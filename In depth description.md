@@ -188,7 +188,7 @@ The following configuration elements are used to create configurations and confi
  * `name : String` - Name to indentify a configuration set
 * `MGridConfiguration` - 
 * `MGridConfigurationColumn` - 
-* `**enum** MSelectionMode` - 
+* **`enum`** `MSelectionMode` - 
 
 ## Column configuration
 
