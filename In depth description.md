@@ -138,4 +138,36 @@ The general idea of the configuration model is that:
 1. Create 1 .. n `MGridConfiguration`s
 1. Package a view and an export configuration in a `MGridConfigurationSet`
 
+So you configuration model looks like this:
+```text
+MGrid
+ + MGridColumn (firstname)
+ + MGridColumn (lastname)
+ + MGridColumn (birthdate)
+ + MGridConfiguration (all-columns) 
+   + MGridConfigurationColumn 
+     + column : [ MGridColumn (firstname) ]
+   + MGridConfigurationColumn 
+     + column : [ MGridColumn (lastname) ]
+   + MGridConfigurationColumn 
+     + column : [ MGridColumn (birthdate) ]
+ + MGridConfiguration (all-columns-export) 
+   + MGridConfigurationColumn 
+     + column : [ MGridColumn (lastname) ]
+   + MGridConfigurationColumn 
+     + column : [ MGridColumn (firstname) ]
+   + MGridConfigurationColumn 
+     + column : [ MGridColumn (birthdate) ]
+ + MGridConfiguration (min-columns)
+   + MGridConfigurationColumn 
+     + column : [ MGridColumn (firstname) ]
+   + MGridConfigurationColumn 
+     + column : [ MGridColumn (lastname) ]
+ + MGridConfigurationSet (admin)
+   + viewConfiguration : [ MGridConfiguration (all-columns) ]
+   + exportConfiguration : [ MGridConfiguration (all-columns-export) ]
+ + MGridConfigurationSet (guest)
+   + viewConfiguration : [ MGridConfiguration (min-columns) ]
+```
+
 # The XGridComponent API
