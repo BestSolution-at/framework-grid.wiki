@@ -68,6 +68,21 @@ c.labelProperty().set("Firstname");
 c.metaDataFunctionProperty().set( ( rv, cv ) -> 
   Collections.singletonList(
     new DefaultXGridCellMetaData<Person>(rv, cv, "Person Firstname", "persongrid/person/firstname")));
+
+// ....
+t.selectionProperty().addChangeListener( (p,o,n) -> {
+ if( n != null ) {
+  System.out.println(n.getRowMetaData());
+  if( n instanceof XCellSelection<?> ) {
+  XCellSelection<Person> cn = (XCellSelection<Person>) n;
+   for( XGridCell<Person, ?>  c : cn.getCells() ) {
+    System.out.println(c.getCellMetaData());
+   }
+  } else {
+   System.out.println(n);
+  }
+ }
+});
 ```
 
 ## Sorting
