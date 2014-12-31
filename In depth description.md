@@ -180,9 +180,15 @@ The following configuration elements are used to create configurations and confi
  * `configurationSets : List<MGridConfigurationSet>` - List of all configurationsets that can be used to configure an XGrid instance
  * `resources : List<MResourceBundle>` - List of resources bundles to use for localization features of the grid
  * `metaDataList : List<MMetaData>` - List of meta data to configure row meta data of an XGrid
-* MGridConfigurationSet -
+* `MGridConfigurationSet` - A configuration set combines a view and export configuration and is used to configure an XGrid instance
+ * `viewConfiguration : [ MGridConfiguration ]` - Configuration used to configure the UI representation of the grid
+ * `viewSelectionMode : MSelectionMode` - The selection mode used by the UI instance
+ * `exportConfiguration : [ MGridConfiguration ]` - Configuration used to configure the export of the grid
+ * `defaultSortColumn : [ MGridColumn ]` - Default sort column used by the grid
+ * `name : String` - Name to indentify a configuration set
 * MGridConfiguration -
 * MGridConfigurationColumn - 
+* enum MSelectionMode - 
 
 ## Column configuration
 
@@ -198,6 +204,8 @@ The following configuration elements are used to create configurations and confi
 * MPattern
 * MStringPattern
 * MReferencePattern
+* MAlignment
+* MSortingBehavior
 
 ### Autofiltering
 * MAutoFilterConfiguration
@@ -206,6 +214,8 @@ The following configuration elements are used to create configurations and confi
 * MAutoFilterEntry
 * MTextAutoFilterEntry
 * MDefaultAutoFilterEntry
+* MDefaultAutoFilterEntryType
+* MAutoFilterMatchType
 
 
 ## Localization support
