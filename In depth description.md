@@ -133,6 +133,7 @@ EmfGridTableConfigurator.configure(table, currentConfig);
 ```
 
 The general idea of the configuration model is that:
+
 1. You define all columns you want to use in a grid (`MGridColumn`)
 1. Create 1 .. n `MGridConfiguration`s
 1. Package a view and an export configuration in a `MGridConfigurationSet`
