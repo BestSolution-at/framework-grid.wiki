@@ -175,7 +175,7 @@ MGrid
 The following configuration elements are used to create configurations and configuration sets:
 
 * MGrid - 
-** BBBB
+ * BBBB ---
 * MGridConfigurationSet -
 * MGridConfiguration -
 * MGridConfigurationColumn - 
