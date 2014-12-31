@@ -170,4 +170,48 @@ MGrid
    + viewConfiguration : [ MGridConfiguration (min-columns) ]
 ```
 
+## Configurations and ConfigurationSets
+
+The following configuration elements are used to create configurations and configuration sets:
+
+* MGrid - 
+** BBBB
+* MGridConfigurationSet -
+* MGridConfiguration -
+* MGridConfigurationColumn - 
+
+## Column configuration
+
+* MGridColumn - 
+* MBooleanGridColumn -
+* MCellValueFunction - 
+* MPathCellValueFunction - 
+* MPathSegment -
+* MSimplePathSegment -
+* MCellTextFunction
+* MFormattedCellTextFunction
+* MFormatType
+* MPattern
+* MStringPattern
+* MReferencePattern
+
+### Autofiltering
+* MAutoFilterConfiguration
+* MComboAutoFilterConfiguration
+* MFreeTextAutoFilterConfiguration
+* MAutoFilterEntry
+* MTextAutoFilterEntry
+* MDefaultAutoFilterEntry
+
+
+## Localization support
+
+* MResourceBundle
+* MResourceBundleEntry
+
+## MetaData support
+
+* MMetaData
+* MSimpleMetaData
+
 # The XGridComponent API
