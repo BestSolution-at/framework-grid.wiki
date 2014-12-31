@@ -120,4 +120,16 @@ Both values are calculate from the domain value provided by cell value function 
 * `XGridColumn#iconFunctionProperty: Property<CellDataFunction<R, C, URI>>` - converts the value into an URI to resolve an icon from it, by default `null` is returned
 
 # The Configuration Model
+
+Instead of setting up an XGrid through direct API calls it is often easier and more powerful to do it through a configuration file which is loaded from the filesystem, network, ... which allows you to update your UI with redeploying, load different configuration based on the logged in user, ... .
+
+The default configuration model coming with XGrid is defined through an Ecore-Model and depends on EMF. All features available through the programming API is available as well through the configuration model.
+
+Setting up an XGrid through a configuration is as simple as:
+```java
+XGridTable<Person> t = ...;
+MGridConfigurationSet currentConfig = ...;
+EmfGridTableConfigurator.configure(table, currentConfig);
+```
+
 # The XGridComponent API
