@@ -225,9 +225,16 @@ The following configuration elements are used to create configurations and confi
  * `pattern : String` - the format e.g. dd/MM/yyyy, #,##0.00, ...
 * `MReferencePattern` - Subclass of `MPattern` who looks up the format in `MResourceBundle` and allows you apply different patterns based on the locale
  * `patternKey : String` - key used to locate the `MResourceBundleEntry` this allows you to e.g. use "dd.MM.yyyy" for german locales and "MM/dd/yyyy" for the US
-* `enum MFormatType` - format types supported
-* `enum MAlignment` - 
-* `enum MSortingBehavior` -
+* `enum MFormatType` - format types supported are:
+ * `NUMBER` - formatter used is `DecimalFormatter`
+ * `DATE` - formatter used is `SimpleDateFormatter`
+* `enum MAlignment` - column alignments supported are:
+ * `LEFT` - align column to the left
+ * `CENTER` - align column to the center
+ * `RIGHT` - align column to the right
+* `enum MSortingBehavior` - 
+ * `UP_DOWN` - 1 click sort up, 2nd click sort down, 3rd click up, ...
+ * `UP_DOWN_DEFAULT` - 1 click sort up, 2nd click sort down and 3rd click return to default
 
 ### Autofiltering
 * MAutoFilterConfiguration
