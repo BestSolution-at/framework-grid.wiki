@@ -276,3 +276,45 @@ To provide meta informations with the selection the grid allows you to configure
  * `metaDataValue : String` - simple meta data value as a string
 
 # The XGridComponent API
+
+The component API is a highlevel integration API which allows one to integrate a grid component into an e4 application by using DI or placing the component class directly into an `MPart#contributionURI`
+
+There are 3 bundles involved into the highlevel API:
+* at.bestsolution.framework.grid.component - the platform and toolkit neutral parts including the really used XGridTableComponent
+* at.bestsolution.framework.grid.component.e4 - integration of `XGridTableComponent` into an e4 application
+* at.bestsolution.framework.grid.component.emf - integration to load `XGridTableConfiguration`
+
+Using the `XGridTableComponent` is a fairly simple the only thing you need to provide is an custom implementation `XGridContentProviderProvider` who is responsible load the content and register it as an OSGi-Service
+
+## Sample
+
+A custom provider
+```java
+public class SampleContentProviderProvider implements XGridContentProviderProvider {
+ @Override
+ public boolean applies(String descriptor) {
+  if( descriptor.equals("myData") ) {
+    return true;
+  }
+  return false;
+ }
+
+ @Override
+ public <R> XGridContentProvider<R> getContentProvider(String descriptor) {
+  URI uri = URI.createURI(descriptor.substring("sample:".length()));
+  ResourceSet set = new ResourceSetImpl();
+  Resource resource = set.getResource(uri, true);
+  return new EListGridContentProvider<R>(resource.getContents().get(0),
+   PersonPackage.Literals.ROOT__PERSONS);
+ }
+}
+```
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" name="at.bestsolution.framework.grid.e4.sample.content">
+   <implementation class="at.bestsolution.framework.grid.e4.sample.SampleContentProviderProvider"/>
+   <service>
+      <provide interface="at.bestsolution.framework.grid.component.XGridContentProviderProvider"/>
+   </service>
+</scr:component>
+```
