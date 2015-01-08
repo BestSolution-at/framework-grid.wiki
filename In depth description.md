@@ -237,24 +237,42 @@ The following configuration elements are used to create configurations and confi
  * `UP_DOWN_DEFAULT` - 1 click sort up, 2nd click sort down and 3rd click return to default
 
 ### Autofiltering
-* MAutoFilterConfiguration
-* MComboAutoFilterConfiguration
-* MFreeTextAutoFilterConfiguration
-* MAutoFilterEntry
-* MTextAutoFilterEntry
-* MDefaultAutoFilterEntry
-* MDefaultAutoFilterEntryType
-* MAutoFilterMatchType
-
+* `MAutoFilterConfiguration` - is the base class for auto filter configuration types
+* `MComboAutoFilterConfiguration` - the filter data is presented as a drop down who is made up from the distinct values in the column and additionally custom elements `MTextAutoFilterEntry`
+ * `predefinedValues : List<MTextAutoFilterEntry>` - additional entries to display beside the ones derived from the cell values
+ * `defaultSelection : [MTextAutoFilterEntry]` - the default selected item in the combo
+ * `cellTextFunction : MCellTextFunction` - function to extract the value to display
+* `MFreeTextAutoFilterConfiguration` - the filter is presented as a text field who matches the values using string comparison
+ * `matchType : MAutoFilterMatchType` - type to use for matching values
+* `MAutoFilterEntry` - base class for entry types
+* `MTextAutoFilterEntry` - text entry used only internally
+* `MDefaultAutoFilterEntry` - default entry displayed as part of the combo e.g. ALL, EMPTY, NOT_EMPTY filters
+ * `type : MDefaultAutoFilterEntryType` - the entry type possible values are ALL, EMPTY, NOT_EMPTY
+* `enum MDefaultAutoFilterEntryType` - types for the `MDefaultAutoFilterEntry`
+ * `ALL` - no filter
+ * `EMPTY` - only empty cells are shown
+ * `NOT_EMPTY` - only cells with content are shown
+* `enum MAutoFilterMatchType`- type used by the `MFreeTextAutoFilterConfiguration` for matching entries
+ * `SUBSTRING` - Matching is done by searching if the given string is a substring of the cell value
 
 ## Localization support
 
-* MResourceBundle
-* MResourceBundleEntry
+A grid configuration can be localized completely by defining MResourceBundles for the languages you want to support.
+
+* `MResourceBundle` - A set of translation for a locale
+ * `locale : String` - the locale
+ * `entries : List<MResourceBundleEntry>` - translated keys
+* MResourceBundleEntry - A key value pair 
+ * `key : String` - the key for the translation
+ * `value : String` - the real translated value
 
 ## MetaData support
 
-* MMetaData
-* MSimpleMetaData
+To provide meta informations with the selection the grid allows you to configure those informations who can be used e.g. by e4 publish informations on the event bus when a selection is changed
+
+* `MMetaData` - base object for meta data
+ * `topic : String` - the topic of the meta data which is used as the topic when publishing information on the e4 event bus
+* MSimpleMetaData - a simple meta data definition
+ * `metaDataValue : String` - simple meta data value as a string
 
 # The XGridComponent API
