@@ -288,7 +288,7 @@ Using the `XGridTableComponent` is a fairly simple the only thing you need to pr
 
 ## Sample
 
-A custom provider
+**A custom provider**
 ```java
 public class SampleContentProviderProvider implements XGridContentProviderProvider {
  @Override
@@ -309,6 +309,8 @@ public class SampleContentProviderProvider implements XGridContentProviderProvid
  }
 }
 ```
+
+**DS-Registration**
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0" name="at.bestsolution.framework.grid.e4.sample.content">
