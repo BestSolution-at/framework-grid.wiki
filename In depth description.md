@@ -29,7 +29,7 @@ b.textFunctionProperty().set((p,o) -> DateFormat.getDateInstance().format(o));
 ```
 ## Selection & Selection modes
 As of now the grid allows 2 types of selection modes:
-* `SINGLE_ROW`: Only one **row** at a time can be selected 
+* `SINGLE_ROW`: Only one **row** at a time can be selected ![](https://github.com/BestSolution-at/framework-grid/blob/master/releng/at.bestsolution.framework.grid.doc/images/grid-row-selection.png)
 * `SINGLE_CELL`: Only one **cell** at a time can be selected ![](https://github.com/BestSolution-at/framework-grid/blob/master/releng/at.bestsolution.framework.grid.doc/images/grid-cell-selection.png)
 
 represented by the `XGrid.SelectionMode` Enum and can be modified by changing the XGrid property `selectionModeProperty`.
