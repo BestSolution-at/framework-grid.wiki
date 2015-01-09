@@ -1,6 +1,8 @@
 # What is XGrid
 XGrid is a feature rich multi UI-Toolkit Grid/Table framework to display and edit business data in a table like structure as of today only a SWT implementation is available but implementation for JavaFX would be fairly easy to implement.
 
+![](https://github.com/BestSolution-at/framework-grid/blob/master/releng/at.bestsolution.framework.grid.doc/images/grid-total.png)
+
 # What are the main features
 * Java8 friendly API with `@FunctionalInterface` APIs when ever possible
 * Flexible yet simple formatting of cell data
