@@ -98,6 +98,8 @@ The default `Comparator` for `XGridColumn#sorterProperty` uses the domain value 
 
 ## Filtering
 
+![](https://github.com/BestSolution-at/framework-grid/blob/master/releng/at.bestsolution.framework.grid.doc/images/filter.png)
+
 Excel like Filters on column values are supported through the following APIs:
 * `XGridColumn#autoFilterTypeProperty: Property<AutoFilterType>` - the supported types are `NONE`, `DROPDOWN`, `TEXT`
 * `XGridColumn#autoFilterTextFunctionProperty: Property<CellDataFunction<R, C, CharSequence>>` - function used to convert the cell value into a value that is presented in the filter element in the header
