@@ -86,6 +86,9 @@ t.selectionProperty().addChangeListener( (p,o,n) -> {
 ```
 
 ## Sorting
+
+![](https://github.com/BestSolution-at/framework-grid/blob/master/releng/at.bestsolution.framework.grid.doc/images/sort-combined.png)
+
 XGrid supports sorting by column and additionally provides a way to define a default sort through the following APIs:
 * `XGrid#defaultSortProperty : Property<Comparator<R>>` - the default sorting of the grid if not sorted by any column
 * `XGridColumn#sorterProperty : Property<Comparator<R>>` - the sorting for the column
