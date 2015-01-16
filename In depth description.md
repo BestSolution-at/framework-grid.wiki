@@ -1,5 +1,5 @@
 # API Basics
-The API is designed to use Java8 `@FunctionInterface` as much as possible so that almost all functionality can be implemented using Lambda-Expression and Method-References. The implementations internally make use of Java8 streams as well so you need to use Java8 to make use of XGrid.
+The API is designed to use Java8 `@FunctionalInterface` as much as possible so that almost all functionality can be implemented using Lambda-Expression and Method-References. The implementations internally make use of Java8 streams. Therefore, you need to use Java8 to make use of XGrid.
 
 Another central API design decision is that all properties you can set are implemented through `Property` which similar to JavaFX Property-API allows you to observe them.
 
@@ -7,7 +7,7 @@ Another central API design decision is that all properties you can set are imple
 ## Basics
 * `XGrid`: Is the basic interface to interact with. It's used to configure your grid and interact with it.
 * `XGridColumn`: Is the basic interface to configure columns and cells in them
-* `XSelection` & `XCellSelection`: Represent a selection in the grid or if the grid is in Cell-Selection mode the selection of the cells
+* `XSelection` & `XCellSelection`: Represent a row selection in the grid or if the grid is in Cell-Selection mode the selection of the cells
 
 The main concept of the XGrid is a **cell** which is made up of a domain object which is translated into a textual and graphical representation. 
 
@@ -17,12 +17,12 @@ XGridTable<Person> t = ...;
 t.contentProviderProperty().set(
   new ListGridContentProvider<Person>(/* get a list of persons */));
 ```
-The domain value configured through the `Function<R,C>` passed to `<C> XGrid<R>.createColumn(String,Function<R,C>)` which is consulted by the XGrid foreach row/column pair in the table.
+The domain value configured through the `Function<R,C>` is passed to `<C> XGrid<R>.createColumn(String,Function<R,C>)` which is consulted by the XGrid for each row/column pair in the table.
 ```java
 XGridColumn<Person,String> f = t.createColumn("firstname",p -> p.getFirstname());
 XGridColumn<Person,Date> b = t.createColumn("birthday",p -> p.getBirthdate());
 ```
-The domain value of a cell is presented by default as a text value by calling the domain objects `toString`-method or can be adjusted by setting a custom `CellDataFunction<R,C,CharSequence>` on the columns `textFunctionProperty`.
+The domain value of a cell is presented by default as a text value by calling the domain object's `toString`-method or can be adjusted by setting a custom `CellDataFunction<R,C,CharSequence>` on the column's `textFunctionProperty`.
 ```java
 XGridColumn<Person,Date> b = t.createColumn("birthday",p -> p.getBirthdate());
 b.textFunctionProperty().set((p,o) -> DateFormat.getDateInstance().format(o));
@@ -32,9 +32,9 @@ As of now the grid allows 2 types of selection modes:
 * `SINGLE_ROW`: Only one **row** at a time can be selected ![](https://github.com/BestSolution-at/framework-grid/blob/master/releng/at.bestsolution.framework.grid.doc/images/grid-row-selection.png)
 * `SINGLE_CELL`: Only one **cell** at a time can be selected ![](https://github.com/BestSolution-at/framework-grid/blob/master/releng/at.bestsolution.framework.grid.doc/images/grid-cell-selection.png)
 
-represented by the `XGrid.SelectionMode` Enum and can be modified by changing the XGrid property `selectionModeProperty`.
+The selection mode represented by the `XGrid.SelectionMode` Enum and can be modified by changing the XGrid property `selectionModeProperty`.
 
-Tracking the current selection is done by registering a `ChangeListener` in XGrids `selectionProperty` which is informed when the selection changes. If the selection mode is `SINGLE_CELL` you'll get a `XCellSelection` otherwise a `XSelection`.
+Tracking the current selection is done by registering a `ChangeListener` in XGrid's `selectionProperty` which is informed when the selection changes. If the selection mode is `SINGLE_CELL` you'll get a `XCellSelection` otherwise a `XSelection`.
 
 ```java
 t.selectionProperty().addChangeListener(this::handleSelectionChange);
@@ -51,7 +51,7 @@ void handleSelectionChange(Property<XSelection<Person>> property, XSelection<Per
 ```
 
 ### Meta-Data information
-XGrid and XGridColumn allow you attach meta informations to rows and cells by using:
+XGrid and XGridColumn allow you to attach meta informations to rows and cells by using:
 * `XGrid#metaDataFunctionProperty : Property<RowMetaDataFunction<R>>`
 * `XGridColumn#metaDataFunctionProperty : Property<CellMetaDataFunction<R,C>>`
 
@@ -94,21 +94,21 @@ XGrid supports sorting by column and additionally provides a way to define a def
 * `XGridColumn#sorterProperty : Property<Comparator<R>>` - the sorting for the column
 * `XGridColumn#sortingBehaviorProperty : Property<SortingBehavior>` - Currently the following types are possible `UP_DOWN` and `UP_DOWN_DEFAULT` defined in `SortingBehavior` Enum
 
-The default `Comparator` for `XGridColumn#sorterProperty` uses the domain value of the cell if it is of type `Comparable` or otherwise the value returned by the text representation of the cell
+The default `Comparator` for `XGridColumn#sorterProperty` uses the domain value of the cell if it is of type `Comparable` or otherwise the value returned by the text representation of the cell.
 
 ## Filtering
 
 ![](https://github.com/BestSolution-at/framework-grid/blob/master/releng/at.bestsolution.framework.grid.doc/images/filter.png)
 
-Excel like Filters on column values are supported through the following APIs:
+Excel like filters on column values are supported through the following APIs:
 * `XGridColumn#autoFilterTypeProperty: Property<AutoFilterType>` - the supported types are `NONE`, `DROPDOWN`, `TEXT`
 * `XGridColumn#autoFilterTextFunctionProperty: Property<CellDataFunction<R, C, CharSequence>>` - function used to convert the cell value into a value that is presented in the filter element in the header
 * `XGridColumn#autoFilterMatcherFunctionProperty : Property<CellValueMatcherFunction<R, C, Object>>` - the real filter function who tries to match a filter value to cell values
 * `XGridColumn#autoFilterDataSupplierProperty : Property<Supplier<List<AutoFilterEntry<R, C, Object>>>>` - for the `DROPDOWN` one can define special values like "all", ... 
 
-## Column Alignment & Sizeing
+## Column Alignment & Sizing
 
-XGrid allows you to control the horizontal alignment of cell values and provides you multiple properties to customize and constraint the sizeing of columns:
+XGrid allows you to control the horizontal alignment of cell values and provides you multiple properties to customize and constrain the sizing of columns:
 * `XGridColumn#alignmentProperty: Property<Alignment>` - the supported types are `LEFT`, `CENTER`, `RIGHT` where `LEFT` is the default
 * `XGridColumn#autoWidthProperty: Property<Boolean>` - if set to `true` the column resizes itself according to the content
 * `XGridColumn#maxWidthProperty: Property<Integer>` - if set to a **none** `null` value the column can not be resized to exceed the value
@@ -126,7 +126,7 @@ Both values are calculate from the domain value provided by cell value function 
 
 # The Configuration Model
 
-Instead of setting up an XGrid through direct API calls it is often easier and more powerful to do it through a configuration file which is loaded from the filesystem, network, ... which allows you to update your UI with redeploying, load different configuration based on the logged in user, ... .
+Instead of setting up an XGrid through direct API calls it is often easier and more powerful to do it through a configuration file which is loaded from the filesystem, network, etc. This allows you to update your UI without redeploying the application, load different configurations based on the logged in user, ... .
 
 The default configuration model coming with XGrid is defined through an Ecore-Model and depends on EMF. All features available through the programming API is available as well through the configuration model.
 
@@ -141,9 +141,9 @@ The general idea of the configuration model is that:
 
 1. You define all columns you want to use in a grid (`MGridColumn`)
 1. Create 1 .. n `MGridConfiguration`s
-1. Package a view and an export configuration in a `MGridConfigurationSet`
+1. Package a view and an export the configuration in a `MGridConfigurationSet`
 
-So you configuration model looks like this:
+So your configuration model looks like this:
 ```text
 MGrid
  + MGridColumn (firstname)
@@ -181,9 +181,9 @@ The following configuration elements are used to create configurations and confi
 
 * `MGrid` - Root element of holding all columns, configuration, configurationsets, metadata and localization values
  * `columns : List<MGridColumn>` - List of all all columns that can be used in configurations
- * `configuration : List<MGridConfiguration>` - List of all configuration that can be used in configurationsets
+ * `configuration : List<MGridConfiguration>` - List of all configurations that can be used in configurationsets
  * `configurationSets : List<MGridConfigurationSet>` - List of all configurationsets that can be used to configure an XGrid instance
- * `resources : List<MResourceBundle>` - List of resources bundles to use for localization features of the grid
+ * `resources : List<MResourceBundle>` - List of resource bundles to use for localization features of the grid
  * `metaDataList : List<MMetaData>` - List of meta data to configure row meta data of an XGrid
 * `MGridConfigurationSet` - A configuration set combines a view and export configuration and is used to configure an XGrid instance
  * `viewConfiguration : [ MGridConfiguration ]` - Configuration used to configure the UI representation of the grid
@@ -204,7 +204,7 @@ The following configuration elements are used to create configurations and confi
 
 * `MGridColumn` - Define the setup of a column in the UI or when exported
  * `id : String` - id to be used to identify the column in the `XGrid`
- * `titleKey : String` - key used to look up the columns title value in `MResourceBundleEntry`
+ * `titleKey : String` - key used to look up the column's title value in `MResourceBundleEntry`
  * `minWidth : Integer` - if set to none `null` the min width of the column
  * `maxWidth : Integer` - if set to none `null` the max width of the column
  * `autoWidth : boolean` - if set to `true` the column will auto-size itself to the content
@@ -221,19 +221,19 @@ The following configuration elements are used to create configurations and confi
 * `MPathSegment` - A segment to navigate from a root object to a leaf value
 * `MSimplePathSegment` - A simple path segment e.g. "firstname", "address", "street"
  * `featureName : String` - name of the current objects feature you want to retrieve
-* `MCellTextFunction` - Abstract base class to configure the textual representation of value retrieved from the `MCellValueFunction`
-* `MFormattedCellTextFunction` - A subclass of `MCellTextFunction` which uses format pattern to format domain values like numbers and dates
+* `MCellTextFunction` - Abstract base class to configure the textual representation of the value retrieved from the `MCellValueFunction`
+* `MFormattedCellTextFunction` - A subclass of `MCellTextFunction` which uses format patterns to format domain values like numbers and dates
  * `formatType : MFormatType` - the formatter type to use 
  * `pattern : MPattern` - the pattern to be used by the formatter
 * `MPattern` - Abstract base class of patterns
-* `MStringPattern` - Subclass of `MPattern` who uses the string value as the format passed to the formatter instance 
+* `MStringPattern` - Subclass of `MPattern` which uses the string value as the format passed to the formatter instance 
  * `pattern : String` - the format e.g. dd/MM/yyyy, #,##0.00, ...
-* `MReferencePattern` - Subclass of `MPattern` who looks up the format in `MResourceBundle` and allows you apply different patterns based on the locale
+* `MReferencePattern` - Subclass of `MPattern` which looks up the format in `MResourceBundle` and allows you apply different patterns based on the locale
  * `patternKey : String` - key used to locate the `MResourceBundleEntry` this allows you to e.g. use "dd.MM.yyyy" for german locales and "MM/dd/yyyy" for the US
-* `enum MFormatType` - format types supported are:
+* `enum MFormatType` - supported format types are:
  * `NUMBER` - formatter used is `DecimalFormatter`
  * `DATE` - formatter used is `SimpleDateFormatter`
-* `enum MAlignment` - column alignments supported are:
+* `enum MAlignment` - supported column alignments are:
  * `LEFT` - align column to the left
  * `CENTER` - align column to the center
  * `RIGHT` - align column to the right
@@ -243,16 +243,16 @@ The following configuration elements are used to create configurations and confi
 
 ### Autofiltering
 * `MAutoFilterConfiguration` - is the base class for auto filter configuration types
-* `MComboAutoFilterConfiguration` - the filter data is presented as a drop down who is made up from the distinct values in the column and additionally custom elements `MTextAutoFilterEntry`
+* `MComboAutoFilterConfiguration` - the filter data is presented as a drop down which is made up from the distinct values in the column and additional custom elements `MTextAutoFilterEntry`
  * `predefinedValues : List<MTextAutoFilterEntry>` - additional entries to display beside the ones derived from the cell values
  * `defaultSelection : [MTextAutoFilterEntry]` - the default selected item in the combo
  * `cellTextFunction : MCellTextFunction` - function to extract the value to display
-* `MFreeTextAutoFilterConfiguration` - the filter is presented as a text field who matches the values using string comparison
+* `MFreeTextAutoFilterConfiguration` - the filter is presented as a text field which matches the values using string comparison
  * `matchType : MAutoFilterMatchType` - type to use for matching values
 * `MAutoFilterEntry` - base class for entry types
 * `MTextAutoFilterEntry` - text entry used only internally
 * `MDefaultAutoFilterEntry` - default entry displayed as part of the combo e.g. ALL, EMPTY, NOT_EMPTY filters
- * `type : MDefaultAutoFilterEntryType` - the entry type possible values are ALL, EMPTY, NOT_EMPTY
+ * `type : MDefaultAutoFilterEntryType` - the entry type's possible values are ALL, EMPTY, NOT_EMPTY
 * `enum MDefaultAutoFilterEntryType` - types for the `MDefaultAutoFilterEntry`
  * `ALL` - no filter
  * `EMPTY` - only empty cells are shown
@@ -264,16 +264,16 @@ The following configuration elements are used to create configurations and confi
 
 A grid configuration can be localized completely by defining MResourceBundles for the languages you want to support.
 
-* `MResourceBundle` - A set of translation for a locale
+* `MResourceBundle` - A set of translations for a locale
  * `locale : String` - the locale
  * `entries : List<MResourceBundleEntry>` - translated keys
-* MResourceBundleEntry - A key value pair 
+* `MResourceBundleEntry` - A key value pair 
  * `key : String` - the key for the translation
  * `value : String` - the real translated value
 
 ## MetaData support
 
-To provide meta informations with the selection the grid allows you to configure those informations who can be used e.g. by e4 publish informations on the event bus when a selection is changed
+To provide meta informations with the selection the grid allows you to configure those informations which can be used e.g. by e4 to publish informations on the event bus when a selection has changed
 
 * `MMetaData` - base object for meta data
  * `topic : String` - the topic of the meta data which is used as the topic when publishing information on the e4 event bus
@@ -284,12 +284,12 @@ To provide meta informations with the selection the grid allows you to configure
 
 The component API is a highlevel integration API which allows one to integrate a grid component into an e4 application by using DI or placing the component class directly into an `MPart#contributionURI`
 
-There are 3 bundles involved into the highlevel API:
-* at.bestsolution.framework.grid.component - the platform and toolkit neutral parts including the really used XGridTableComponent
-* at.bestsolution.framework.grid.component.e4 - integration of `XGridTableComponent` into an e4 application
-* at.bestsolution.framework.grid.component.emf - integration to load `XGridTableConfiguration`
+There are 3 bundles involved in the highlevel API:
+* **at.bestsolution.framework.grid.component** - the platform and toolkit neutral parts including the really used XGridTableComponent
+* **at.bestsolution.framework.grid.component.e4** - integration of `XGridTableComponent` into an e4 application
+* **at.bestsolution.framework.grid.component.emf** - integration to load `XGridTableConfiguration`
 
-Using the `XGridTableComponent` is a fairly simple the only thing you need to provide is an custom implementation `XGridContentProviderProvider` who is responsible load the content and register it as an OSGi-Service
+Using the `XGridTableComponent` is fairly simple. The only thing you need to provide is a custom implementation of `XGridContentProviderProvider` which is responsible for loading the content and registering it as an OSGi-Service.
 
 ## Sample
 
