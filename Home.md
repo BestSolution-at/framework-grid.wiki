@@ -12,13 +12,13 @@ XGrid is a feature rich multi UI-Toolkit Grid/Table framework to display and edi
 
 # What are the components
 All components are OSGi bundles but the basic widget components are able to run outside an OSGi container
-* Bundles who do not require OSGi
+* Bundles which do not require OSGi
  * **at.bestsolution.framework.grid**: Is the basic API definition which is widget toolkit neutral
  * **at.bestsolution.framework.grid.swt**: Is the SWT implementation of the XGrid API
- * **at.bestsolution.framework.grid.model**: Definition of the configuration model allowing to configure XGrid through a configuration file instead of API calls
+ * **at.bestsolution.framework.grid.model**: Definition of the configuration model allowing to configure XGrid through an EMF configuration file instead of API calls
  * **at.bestsolution.framework.grid.emf**: Configures a XGrid instance through a configuration model instance
-* Bundles who require OSGi
- * **at.bestsolution.framework.grid.component**: API to integrate an XGrid into an application framework
+* Bundles which require OSGi
+ * **at.bestsolution.framework.grid.component**: API to integrate an XGrid into an OSGi application framework
  * **at.bestsolution.framework.grid.component.e4**: Implementation of the API to integrate into an e4 application
  * **at.bestsolution.framework.grid.component.emf**: Implementation to configure a XGrid component through the EMF configuration model from above
  * **at.bestsolution.framework.grid.swt.e4**: Implementation to create an XGrid instance in an e4 SWT application
@@ -99,7 +99,7 @@ In your Application.e4xmi
  </children>
 ....
 ```
-And to load the content from the `sample:platform:.....` XMI you need to supply an OSGi-Service of type `XGridContentProviderProvider` who might look like this:
+And to load the content from the `sample:platform:.....` XMI you need to supply an OSGi-Service of type `XGridContentProviderProvider` which might look like this:
 ```java
 public class SampleContentProviderProvider implements XGridContentProviderProvider {
  @Override
